@@ -34,7 +34,7 @@ const products = [
     title: 'Canards',
     description: 'Nous proposons aussi ces canards élevés dans nos lacs, offrant une viande riche en saveurs. Nos méthodes d\'élevage assurent la qualité supérieure de nos volailles.',
     price: 'Super qualité',
-    image: `${prefix}/images/canards_0.png`,
+    image: `${prefix}/images/canard_fappk.webp`,
     icon: (
       <svg className="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M3 12h18M5 12a7 7 0 0114 0M7 12V9a2 2 0 114 0v3m2 0V9a2 2 0 114 0v3" />
@@ -271,7 +271,7 @@ export default function ProductsSection() {
           className="text-center mb-6"
         >
           <span className="inline-block px-4 py-1.5 bg-primary/10 text-primary text-sm font-semibold rounded-full mb-4">
-            🛒 Nos Produits
+            Nos Produits
           </span>
           <h2 className="font-heading text-3xl sm:text-4xl md:text-5xl font-bold text-dark mb-6">
             Produits <span className="gradient-text">Frais & Naturels</span>
@@ -313,7 +313,7 @@ export default function ProductsSection() {
                 <div>
                   <div className="inline-flex items-center gap-2 px-4 py-2 bg-white/15 backdrop-blur-sm rounded-full mb-6 text-sm text-white/90">
                     <span className="w-2 h-2 bg-accent rounded-full animate-pulse" />
-                    ⭐ Le Plus Populaire
+                    Le Plus Populaire
                   </div>
                   <h3 className="font-heading text-3xl md:text-4xl font-bold text-white mb-4">
                     {mixPlan.title}

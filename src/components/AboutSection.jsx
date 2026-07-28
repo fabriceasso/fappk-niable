@@ -57,64 +57,83 @@ const images = [
   { id: 2, src: `${prefix}/images/poulets_4.webp`, alt: "Poulets fermiers" },
   { id: 3, src: `${prefix}/images/lapins_3.webp`, alt: "Lapins" },
   { id: 4, src: `${prefix}/images/poissons_4.webp`, alt: "Poissons" },
+  { id: 5, src: `${prefix}/images/canard_fappk.webp`, alt: "Canards" },
+  { id: 6, src: `${prefix}/images/pintade_fappk.webp`, alt: "Pintades" },
 ];
 
-const positions = [
-  { top: '0%', left: '0%', width: '55%', height: '60%', zIndex: 30 },
-  { top: '10%', right: '0%', width: '40%', height: '45%', zIndex: 20 },
-  { bottom: '0%', left: '5%', width: '45%', height: '35%', zIndex: 10 },
-  { bottom: '5%', right: '5%', width: '45%', height: '40%', zIndex: 20 },
+const thumbnailPositions = [
+  { bottom: '8px', right: '8px' },
+  { bottom: '8px', left: '8px' },
+  { top: '8px', right: '8px' },
+  { top: '8px', left: '8px' },
+  { bottom: '50%', right: '8px', transform: 'translateY(50%)' },
+  { top: '50%', left: '8px', transform: 'translateY(-50%)' },
 ];
 
-function ImageSwapper({ src, alt, positionIndex }) {
-  const pos = positions[positionIndex];
+function CrossfadeImage({ src, alt, isActive }) {
+  return (
+    <AnimatePresence mode="wait">
+      {isActive && (
+        <motion.div
+          key={src}
+          initial={{ opacity: 0, scale: 1.05 }}
+          animate={{ opacity: 1, scale: 1 }}
+          exit={{ opacity: 0, scale: 0.95 }}
+          transition={{ duration: 0.8, ease: "easeInOut" }}
+          className="absolute inset-0 rounded-2xl overflow-hidden shadow-lg border-2 border-white/50 bg-gray-200"
+        >
+          <Image
+            src={src}
+            alt={alt}
+            fill
+            className="object-cover"
+            sizes="(max-width: 768px) 100vw, 50vw"
+          />
+        </motion.div>
+      )}
+    </AnimatePresence>
+  );
+}
+
+function Thumbnail({ src, alt, isActive, position, onClick }) {
+  const posStyle = thumbnailPositions[position];
 
   return (
-    <motion.div
-      layout
+    <motion.button
+      onClick={onClick}
       initial={false}
       animate={{
-        top: pos.top,
-        left: pos.left,
-        right: pos.right,
-        bottom: pos.bottom,
-        width: pos.width,
-        height: pos.height,
-        zIndex: pos.zIndex,
+        opacity: isActive ? 1 : 0.5,
+        scale: isActive ? 1.05 : 0.95,
       }}
-      transition={{
-        type: "spring",
-        stiffness: 100,
-        damping: 20,
-        duration: 1.5
-      }}
-      className="absolute rounded-2xl overflow-hidden shadow-lg border-2 border-white/50 bg-gray-200"
+      whileHover={{ scale: 1.1, opacity: 1 }}
+      transition={{ duration: 0.4, ease: "easeOut" }}
+      className={`absolute w-14 h-14 sm:w-16 sm:h-16 rounded-xl overflow-hidden shadow-md border-2 z-30 ${
+        isActive ? 'border-primary ring-2 ring-primary/30' : 'border-white/30'
+      }`}
+      style={posStyle}
     >
       <Image
         src={src}
         alt={alt}
         fill
-        className="object-cover hover:scale-110 transition-transform duration-700"
+        className="object-cover"
+        sizes="64px"
       />
-    </motion.div>
+    </motion.button>
   );
 }
 
 export default function AboutSection() {
   const ref = useRef(null);
   const isInView = useInView(ref, { once: true, margin: '-100px' });
-  const [order, setOrder] = useState([0, 1, 2, 3]);
+  const [activeIndex, setActiveIndex] = useState(0);
 
   useEffect(() => {
     if (!isInView) return;
 
     const interval = setInterval(() => {
-      setOrder((prev) => {
-        const next = [...prev];
-        const last = next.pop();
-        next.unshift(last);
-        return next;
-      });
+      setActiveIndex((prev) => (prev + 1) % images.length);
     }, 4000);
 
     return () => clearInterval(interval);
@@ -144,20 +163,50 @@ export default function AboutSection() {
         </motion.div>
 
         <div className="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
-          {/* Swapping Image Carousel */}
+          {/* Crossfade Image Carousel */}
           <motion.div
             initial={{ opacity: 0, x: -50 }}
             animate={isInView ? { opacity: 1, x: 0 } : {}}
             transition={{ duration: 0.8, delay: 0.2 }}
             className="relative h-[400px] sm:h-[500px]"
           >
+            {/* Main image with crossfade */}
             <div className="relative w-full h-full">
               {images.map((img, i) => (
-                <ImageSwapper
+                <CrossfadeImage
                   key={img.id}
                   src={img.src}
                   alt={img.alt}
-                  positionIndex={order[i]}
+                  isActive={i === activeIndex}
+                />
+              ))}
+            </div>
+
+            {/* Thumbnails */}
+            <div className="absolute inset-0 pointer-events-none">
+              {images.map((img, i) => (
+                <Thumbnail
+                  key={img.id}
+                  src={img.src}
+                  alt={img.alt}
+                  isActive={i === activeIndex}
+                  position={i % thumbnailPositions.length}
+                  onClick={() => setActiveIndex(i)}
+                />
+              ))}
+            </div>
+
+            {/* Progress indicator */}
+            <div className="absolute -bottom-6 left-1/2 -translate-x-1/2 flex gap-2 z-40">
+              {images.map((img, i) => (
+                <button
+                  key={img.id}
+                  onClick={() => setActiveIndex(i)}
+                  className={`w-2 h-2 rounded-full transition-all duration-300 ${
+                    i === activeIndex
+                      ? 'bg-primary w-6'
+                      : 'bg-gray-300 hover:bg-gray-400'
+                  }`}
                 />
               ))}
             </div>

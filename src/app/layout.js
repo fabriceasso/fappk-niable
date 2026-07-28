@@ -120,7 +120,7 @@ export const metadata = {
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="fr">
+    <html lang="fr" suppressHydrationWarning>
       <head>
         <link rel="icon" href="/images/logo_FAPPK.jpeg" />
         <meta name="theme-color" content="#228B22" />

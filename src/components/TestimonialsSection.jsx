@@ -61,11 +61,11 @@ export default function TestimonialsSection() {
         <motion.div
           initial={{ opacity: 0, y: 30 }}
           animate={isInView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 3.5 }}
+          transition={{ duration: 0.7 }}
           className="text-center mb-16"
         >
           <span className="inline-block px-4 py-1.5 bg-white/15 text-white/90 text-sm font-semibold rounded-full mb-4 backdrop-blur-sm border border-white/20">
-            ⭐ Témoignages
+            Témoignages
           </span>
           <h2 className="font-heading text-3xl sm:text-4xl md:text-5xl font-bold text-white mb-6">
             Ils nous ont fait <span className="text-accent">confiance</span>
@@ -85,7 +85,7 @@ export default function TestimonialsSection() {
                   x: i === current ? 0 : i < current ? -100 : 100,
                   zIndex: i === current ? 10 : 0
                 }}
-                transition={{ duration: 3.5, ease: "anticipate" }}
+                transition={{ duration: 0.6, ease: "easeInOut" }}
                 className={`${i === current ? 'relative' : 'absolute inset-0 pointer-events-none'} w-full`}
               >
                 <div className="bg-white/10 backdrop-blur-xl rounded-[2.5rem] p-8 md:p-12 border border-white/15 shadow-2xl">

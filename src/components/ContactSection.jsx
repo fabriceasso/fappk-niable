@@ -3,9 +3,7 @@
 import { motion, useInView } from 'framer-motion';
 import { useRef, useState } from 'react';
 import ForestDivider from './ForestDivider';
-import { PHONE, PHONE_INTL, EMAIL, WHATSAPP_MESSAGE } from '../config/constants';
-
-const PHONE_DISPLAY = '07 08 31 31 32';
+import { PHONE, PHONE_INTL, EMAIL, WHATSAPP_MESSAGE, PHONE_DISPLAY } from '../config/constants';
 
 export default function ContactSection() {
   const ref = useRef(null);
@@ -61,7 +59,7 @@ export default function ContactSection() {
           className="text-center mb-16"
         >
           <span className="inline-block px-4 py-1.5 bg-primary/10 text-primary text-sm font-semibold rounded-full mb-4">
-            📞 Contactez-nous
+            Contactez-nous
           </span>
           <h2 className="font-heading text-3xl sm:text-4xl md:text-5xl font-bold text-dark mb-6">
             Restons en <span className="gradient-text">Contact</span>
@@ -85,7 +83,11 @@ export default function ContactSection() {
                 Envoyez-nous un message
               </h3>
 
-              <form onSubmit={handleSubmit} className="space-y-4">
+              <form onSubmit={handleSubmit} className="space-y-4 relative">
+                {/* Honeypot anti-spam (invisible) */}
+                <div className="absolute opacity-0 pointer-events-none" aria-hidden="true">
+                  <input type="text" name="botcheck" tabIndex={-1} autoComplete="off" />
+                </div>
                 <div className="grid sm:grid-cols-2 gap-4">
                   <div>
                     <label className="block text-sm font-medium text-gray-600 mb-1.5">Nom & Prénoms *</label>
