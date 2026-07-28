@@ -106,8 +106,9 @@ export default function TestimonialsSection() {
                     <div className="relative w-16 h-16 rounded-2xl overflow-hidden border-2 border-white/20 shadow-inner bg-white/5">
                       <Image
                         src={t.image}
-                        alt={t.name}
+                        alt={`Photo de ${t.name}, ${t.role}`}
                         fill
+                        sizes="64px"
                         className="object-cover"
                       />
                     </div>

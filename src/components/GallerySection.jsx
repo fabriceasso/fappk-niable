@@ -122,8 +122,9 @@ export default function GallerySection() {
               >
                 <Image
                   src={item.src}
-                  alt={item.title}
+                  alt={`${item.title} — ${item.comment}`}
                   fill
+                  sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
                   className="object-cover transition-transform duration-700 group-hover:scale-110"
                 />
 
@@ -201,8 +202,9 @@ export default function GallerySection() {
                 <div className="relative w-full h-[70vh]">
                   <Image
                     src={filteredImages[selectedIndex].src}
-                    alt={filteredImages[selectedIndex].title}
+                    alt={`${filteredImages[selectedIndex].title} — ${filteredImages[selectedIndex].comment}`}
                     fill
+                    sizes="100vw"
                     className="object-contain"
                   />
                 </div>

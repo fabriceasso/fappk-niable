@@ -53,12 +53,12 @@ const features = [
 ];
 
 const images = [
-  { id: 1, src: `${prefix}/images/porcs_5.webp`, alt: "Porcs" },
-  { id: 2, src: `${prefix}/images/poulets_4.webp`, alt: "Poulets fermiers" },
-  { id: 3, src: `${prefix}/images/lapins_3.webp`, alt: "Lapins" },
-  { id: 4, src: `${prefix}/images/poissons_4.webp`, alt: "Poissons" },
-  { id: 5, src: `${prefix}/images/canard_fappk.webp`, alt: "Canards" },
-  { id: 6, src: `${prefix}/images/pintade_fappk.webp`, alt: "Pintades" },
+  { id: 1, src: `${prefix}/images/porcs_5.webp`, alt: "Porcs élevés avec une alimentation saine dans les enclos modernes de la FAPPK" },
+  { id: 2, src: `${prefix}/images/poulets_4.webp`, alt: "Poulets fermiers élevés en plein air à la Ferme Agropastorale de Niablé" },
+  { id: 3, src: `${prefix}/images/lapins_3.webp`, alt: "Lapins de chair nourris avec des aliments naturels à la FAPPK" },
+  { id: 4, src: `${prefix}/images/poissons_4.webp`, alt: "Poissons tilapia issus de la pisciculture de la Ferme FAPPK" },
+  { id: 5, src: `${prefix}/images/canard_fappk.webp`, alt: "Canards de lac élevés dans les bassins naturels de la FAPPK" },
+  { id: 6, src: `${prefix}/images/pintade_fappk.webp`, alt: "Pintades rustiques élevées en plein air à la Ferme Agropastorale de Niablé" },
 ];
 
 const thumbnailPositions = [

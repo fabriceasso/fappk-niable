@@ -183,8 +183,9 @@ export default function ActivitiesSection() {
                   <div className="relative aspect-[4/3] rounded-[2rem] overflow-hidden shadow-2xl group">
                     <Image
                       src={`${prefix}/images/${activityImages[activity.id]}`}
-                      alt={activity.title}
+                      alt={`${activity.title} — Élevage ${activity.title.toLowerCase()} à la Ferme Agropastorale FAPPK de Niablé`}
                       fill
+                      sizes="(max-width: 1024px) 100vw, 50vw"
                       className="object-cover transition-transform duration-700 group-hover:scale-110"
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-dark/60 via-transparent to-transparent opacity-60" />

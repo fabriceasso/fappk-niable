@@ -15,7 +15,9 @@ const jsonLd = {
   email: EMAIL,
   address: {
     '@type': 'PostalAddress',
+    streetAddress: 'Niablé, Route d\'Abronamoué',
     addressLocality: 'Niablé',
+    addressRegion: 'District de la Comoé',
     addressCountry: 'CI',
   },
   geo: {
@@ -23,8 +25,26 @@ const jsonLd = {
     latitude: 6.673054,
     longitude: -3.279161,
   },
-  image: '/images/site_FAPPK_1.webp',
+  image: `${siteUrl}/images/site_FAPPK_1.webp`,
   priceRange: '$$',
+  openingHoursSpecification: {
+    '@type': 'OpeningHoursSpecification',
+    dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'],
+    opens: '07:00',
+    closes: '18:00',
+  },
+  sameAs: [
+    'https://www.facebook.com/fapkadioandon?locale=fr_FR',
+  ],
+  areaServed: {
+    '@type': 'GeoCircle',
+    geoMidpoint: {
+      '@type': 'GeoCoordinates',
+      latitude: 6.673054,
+      longitude: -3.279161,
+    },
+    geoRadius: '200km',
+  },
   hasOfferCatalog: {
     '@type': 'OfferCatalog',
     name: 'Produits de la ferme',
@@ -35,7 +55,7 @@ const jsonLd = {
           '@type': 'Product',
           name: 'Poulets fermiers',
           description: 'Poulets élevés en plein air, de 2kg minimum',
-          image: '/images/poulets_6.webp',
+          image: `${siteUrl}/images/poulets_6.webp`,
         },
       },
       {
@@ -44,7 +64,7 @@ const jsonLd = {
           '@type': 'Product',
           name: 'Lapins de chair',
           description: 'Lapins nourris avec des aliments naturels, nettoyage et recettes inclus',
-          image: '/images/lapins_4.webp',
+          image: `${siteUrl}/images/lapins_4.webp`,
         },
       },
       {
@@ -53,7 +73,7 @@ const jsonLd = {
           '@type': 'Product',
           name: 'Poissons frais',
           description: 'Poissons issus de pisciculture durable, livraison sous glace',
-          image: '/images/poissons_5.webp',
+          image: `${siteUrl}/images/poissons_5.webp`,
         },
       },
       {
@@ -62,7 +82,7 @@ const jsonLd = {
           '@type': 'Product',
           name: 'Porcs',
           description: 'Élevage porcin avec alimentation saine, découpé et emballé',
-          image: '/images/porcs_5.webp',
+          image: `${siteUrl}/images/porcs_5.webp`,
         },
       },
       {
@@ -71,7 +91,7 @@ const jsonLd = {
           '@type': 'Product',
           name: 'Canards de lac',
           description: 'Canards élevés dans nos lacs, qualité supérieure',
-          image: '/images/canards_0.png',
+          image: `${siteUrl}/images/canards_0.webp`,
         },
       },
       {
@@ -80,7 +100,7 @@ const jsonLd = {
           '@type': 'Product',
           name: 'Escargots gros calibre',
           description: 'Escargots élevés en milieu contrôlé, nettoyés et prêts à cuire',
-          image: '/images/escargots_1.webp',
+          image: `${siteUrl}/images/escargots_1.webp`,
         },
       },
     ],
@@ -98,34 +118,38 @@ export const metadata = {
     url: siteUrl,
     type: 'website',
     locale: 'fr_CI',
-    siteName: 'FAPPK',
+    siteName: 'Ferme Agropastorale FAPPK',
     images: [
       {
-        url: '/images/site_FAPPK_1.webp',
+        url: `${siteUrl}/images/site_FAPPK_1.webp`,
         width: 1200,
         height: 630,
-        alt: 'Ferme Agropastorale Petit Kouassi de Niablé',
+        alt: 'Vue aérienne de la Ferme Agropastorale Petit Kouassi de Niablé en Côte d\'Ivoire',
       },
     ],
   },
   twitter: {
     card: 'summary_large_image',
+    title: 'Ferme Agropastorale Niablé — Lapins, Poulets, Poissons, Porcs | FAPPK',
+    description: 'Ferme agropastorale spécialisée dans l\'élevage de lapins, poulets, poissons, porcs, canards et escargots à Niablé, Côte d\'Ivoire.',
+    site: '@fappk',
   },
   robots: 'index, follow',
   authors: [{ name: 'Ferme Agropastorale Petit Kouassi de Niablé' }],
   alternates: {
     canonical: siteUrl,
   },
+  manifest: '/manifest.json',
 };
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="fr" suppressHydrationWarning>
+    <html lang="fr" dir="ltr" suppressHydrationWarning>
       <head>
-        <link rel="icon" href="/images/logo_FAPPK.jpeg" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <link rel="icon" href="/images/logo_FAPPK.jpeg" type="image/jpeg" />
+        <link rel="apple-touch-icon" href="/images/logo_FAPPK.jpeg" sizes="180x180" />
         <meta name="theme-color" content="#228B22" />
-        <meta httpEquiv="X-Content-Type-Options" content="nosniff" />
-        <meta httpEquiv="Referrer-Policy" content="strict-origin-when-cross-origin" />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
@@ -133,6 +157,11 @@ export default function RootLayout({ children }) {
       </head>
       <body className="antialiased">
         {children}
+        <noscript>
+          <div style={{ padding: '2rem', textAlign: 'center' }}>
+            Ce site nécessite JavaScript pour fonctionner correctement.
+          </div>
+        </noscript>
         <Script
           src="https://www.googletagmanager.com/gtag/js?id=G-JZ0XNGJ0N0"
           strategy="afterInteractive"

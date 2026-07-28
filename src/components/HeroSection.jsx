@@ -7,15 +7,15 @@ import ForestDivider from './ForestDivider';
 import prefix from '../utils/prefix';
 
 const heroSlides = [
-  { src: `${prefix}/images/site_FAPPK_1.webp`, alt: 'Ferme FAPPK Niablé' },
-  { src: `${prefix}/images/poulets_6.webp`, alt: 'Poulets fermiers' },
-  { src: `${prefix}/images/lapins_1.webp`, alt: 'Élevage de lapins' },
-  { src: `${prefix}/images/canards_0.webp`, alt: 'Élevage canards' },
-  { src: `${prefix}/images/site_4.webp`, alt: 'Pisciculture' },
-  { src: `${prefix}/images/poissons_4.webp`, alt: 'Élevage de poissons' },
-  { src: `${prefix}/images/porcs_6.webp`, alt: 'Élevage porcin' },
-  { src: `${prefix}/images/pintades.webp`, alt: 'Élevage pintade' },
-  { src: `${prefix}/images/escargots_1.webp`, alt: 'Héliciculture' },
+  { src: `${prefix}/images/site_FAPPK_1.webp`, alt: 'Vue panoramique de la Ferme Agropastorale Petit Kouassi de Niablé, Côte d\'Ivoire' },
+  { src: `${prefix}/images/poulets_6.webp`, alt: 'Poulets fermiers élevés en plein air dans les poulaillers de la FAPPK à Niablé' },
+  { src: `${prefix}/images/lapins_1.webp`, alt: 'Enclos de lapins de chair nourris avec des aliments naturels à la ferme FAPPK' },
+  { src: `${prefix}/images/canards_0.webp`, alt: 'Canards de lac élevés dans les bassins naturels de la FAPPK' },
+  { src: `${prefix}/images/site_4.webp`, alt: 'Bassins de pisciculture durable à la Ferme Agropastorale Petit Kouassi' },
+  { src: `${prefix}/images/poissons_4.webp`, alt: 'Poissons tilapia et clarias fraîchement pêchés dans les bassins de la FAPPK' },
+  { src: `${prefix}/images/porcs_6.webp`, alt: 'Porcs élevés dans des enclos modernes et bien entretenus à la FAPPK' },
+  { src: `${prefix}/images/pintades.webp`, alt: 'Pintades rustiques élevées en plein air à la Ferme Agropastorale de Niablé' },
+  { src: `${prefix}/images/escargots_1.webp`, alt: 'Escargots gros calibre élevés en milieu contrôlé à la FAPPK, prêts à cuire' },
 ];
 
 // Ken Burns direction variants — each slide gets a unique pan/zoom path

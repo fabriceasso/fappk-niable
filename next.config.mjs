@@ -6,6 +6,7 @@ const nextConfig = {
   basePath: basePath,
   reactStrictMode: true,
   trailingSlash: true,
+  poweredByHeader: false,
   images: {
     unoptimized: true,
   },
