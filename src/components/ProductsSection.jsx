@@ -1,6 +1,6 @@
 'use client';
 
-import { motion, useInView } from 'framer-motion';
+import { m, useInView } from 'framer-motion';
 import { useRef, useState } from 'react';
 import Image from 'next/image';
 import ForestDivider from './ForestDivider';
@@ -164,7 +164,7 @@ function ProductCard({ product, index }) {
   const [showPlan, setShowPlan] = useState(false);
 
   return (
-    <motion.div
+    <m.div
       ref={ref}
       initial={{ opacity: 0, y: 40 }}
       animate={isInView ? { opacity: 1, y: 0 } : {}}
@@ -255,7 +255,7 @@ function ProductCard({ product, index }) {
           </div>
         </div>
       </div>
-    </motion.div>
+    </m.div>
   );
 }
 
@@ -271,7 +271,7 @@ export default function ProductsSection() {
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         {/* En-tête de section */}
-        <motion.div
+        <m.div
           initial={{ opacity: 0, y: 30 }}
           animate={isInView ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 0.7 }}
@@ -290,7 +290,7 @@ export default function ProductsSection() {
           <p className="max-w-2xl mx-auto text-gray-500 text-sm mt-3">
             Que vous soyez un consommateur à la recherche de produits frais ou un revendeur, notre ferme répond à vos besoins avec professionnalisme et passion.
           </p>
-        </motion.div>
+        </m.div>
 
         {/* Grille de produits */}
         <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8 mt-12">
@@ -300,7 +300,7 @@ export default function ProductsSection() {
         </div>
 
         {/* Plan Mixte - Mis en avant */}
-        <motion.div
+        <m.div
           initial={{ opacity: 0, y: 40 }}
           animate={isInView ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 0.8, delay: 0.6 }}
@@ -348,7 +348,7 @@ export default function ProductsSection() {
                 <div>
                   <ul className="space-y-4">
                     {mixPlan.features.map((f, i) => (
-                      <motion.li
+                      <m.li
                         key={i}
                         initial={{ opacity: 0, x: 20 }}
                         animate={isInView ? { opacity: 1, x: 0 } : {}}
@@ -361,14 +361,14 @@ export default function ProductsSection() {
                           </svg>
                         </div>
                         <span className="text-white/90">{f}</span>
-                      </motion.li>
+                      </m.li>
                     ))}
                   </ul>
 
                   {/* Décoration d'icônes schématiques */}
                   <div className="flex gap-4 mt-8 pt-6 border-t border-white/10">
                     {products.map((p, i) => (
-                      <motion.span
+                      <m.span
                         key={i}
                         className="text-white/40 hover:text-accent transition-all cursor-default"
                         animate={{ y: [0, -5, 0] }}
@@ -378,14 +378,14 @@ export default function ProductsSection() {
                         <div className="w-8 h-8">
                           {p.icon}
                         </div>
-                      </motion.span>
+                      </m.span>
                     ))}
                   </div>
                 </div>
               </div>
             </div>
           </div>
-        </motion.div>
+        </m.div>
       </div>
       <ForestDivider color="#228B22" />
     </section>

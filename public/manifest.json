@@ -1,0 +1,24 @@
+{
+  "name": "Ferme Agropastorale Petit Kouassi de Niablé (FAPPK)",
+  "short_name": "FAPPK",
+  "description": "Ferme agropastorale à Niablé : lapins, poulets, poissons, porcs, canards et escargots frais.",
+  "lang": "fr",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#FFFEF7",
+  "theme_color": "#228B22",
+  "icons": [
+    {
+      "src": "/images/opt/logo_FAPPK-180.png",
+      "sizes": "180x180",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/images/opt/logo_FAPPK-32.png",
+      "sizes": "32x32",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}

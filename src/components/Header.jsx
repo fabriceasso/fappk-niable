@@ -1,7 +1,7 @@
 'use client';
 
 import { useState, useEffect, useCallback, useRef } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { m, AnimatePresence } from 'framer-motion';
 import Image from 'next/image';
 import Link from 'next/link';
 import prefix from '../utils/prefix';
@@ -51,7 +51,7 @@ export default function Header() {
   }, []);
 
   return (
-    <motion.header
+    <m.header
       initial={{ y: -100 }}
       animate={{ y: 0 }}
       transition={{ duration: 0.6, ease: [0.25, 0.46, 0.45, 0.94] }}
@@ -65,7 +65,7 @@ export default function Header() {
         <div className="flex items-center justify-between h-16 md:h-20">
           {/* Logo */}
           <a href="#accueil" className="flex items-center gap-3 group">
-            <motion.div
+            <m.div
               whileHover={{ rotate: [0, -10, 10, -5, 0], scale: 1.05 }}
               whileTap={{ scale: 0.9, rotate: 360 }}
               transition={{ duration: 0.5 }}
@@ -75,8 +75,8 @@ export default function Header() {
                   : 'ring-2 ring-white/50 shadow-lg shadow-black/30'
               } group-hover:ring-primary group-hover:shadow-primary/40`}
             >
-              <Image src={`${prefix}/images/logo_FAPPK.jpeg`} alt="FAPPK Logo" fill className="object-cover" />
-            </motion.div>
+              <Image src={`${prefix}/images/logo_FAPPK.jpeg`} alt="FAPPK Logo" fill sizes="56px" className="object-cover" />
+            </m.div>
             <div className="hidden sm:block">
               <span className={`font-heading font-bold text-xl leading-tight block transition-colors ${
                 scrolled ? 'text-primary' : 'text-white drop-shadow-lg'
@@ -112,7 +112,7 @@ export default function Header() {
                   >
                     {item.label}
                     {isActive && (
-                      <motion.span
+                      <m.span
                         layoutId="nav-indicator"
                         className="absolute bottom-1 left-1/2 -translate-x-1/2 w-1 h-1 rounded-full bg-accent"
                         transition={{ type: 'spring', stiffness: 380, damping: 30 }}
@@ -178,7 +178,7 @@ export default function Header() {
       {/* Navigation Mobile */}
       <AnimatePresence>
         {mobileOpen && (
-          <motion.div
+          <m.div
             initial={{ opacity: 0, height: 0 }}
             animate={{ opacity: 1, height: 'auto' }}
             exit={{ opacity: 0, height: 0 }}
@@ -187,7 +187,7 @@ export default function Header() {
           >
             <div className="px-4 py-6 flex flex-col gap-2">
               {navItems.map((item, i) => (
-                <motion.div
+                <m.div
                   key={item.href}
                   initial={{ opacity: 0, x: -20 }}
                   animate={{ opacity: 1, x: 0 }}
@@ -204,7 +204,7 @@ export default function Header() {
                   >
                     {item.label}
                   </Link>
-                </motion.div>
+                </m.div>
               ))}
               <div className="mt-4 pt-6 border-t border-gray-100 px-4">
                 <a
@@ -237,9 +237,9 @@ export default function Header() {
                 </a>
               </div>
             </div>
-          </motion.div>
+          </m.div>
         )}
       </AnimatePresence>
-    </motion.header>
+    </m.header>
   );
 }

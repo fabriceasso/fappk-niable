@@ -1,6 +1,6 @@
 'use client';
 
-import { motion, AnimatePresence, useInView } from 'framer-motion';
+import { m, AnimatePresence, useInView } from 'framer-motion';
 import { useRef, useState } from 'react';
 import Image from 'next/image';
 import ForestDivider from './ForestDivider';
@@ -90,7 +90,7 @@ export default function ActivitiesSection() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         {/* Section Header */}
         <div className="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-6">
-          <motion.div
+          <m.div
             initial={{ opacity: 0, x: -30 }}
             animate={isInView ? { opacity: 1, x: 0 } : {}}
             transition={{ duration: 0.7 }}
@@ -105,9 +105,9 @@ export default function ActivitiesSection() {
             <p className="text-gray-600 text-lg leading-relaxed">
               Découvrez nos pôles d&apos;expertise et comment nous transformons l&apos;elevage local avec passion et savoir-faire.
             </p>
-          </motion.div>
+          </m.div>
 
-          <motion.div
+          <m.div
             initial={{ opacity: 0, x: 30 }}
             animate={isInView ? { opacity: 1, x: 0 } : {}}
             transition={{ duration: 0.7, delay: 0.2 }}
@@ -125,14 +125,14 @@ export default function ActivitiesSection() {
                 {activity.title}
               </button>
             ))}
-          </motion.div>
+          </m.div>
         </div>
 
         {/* Content Display */}
         <div className="bg-cream rounded-[2.5rem] overflow-hidden shadow-xl border border-primary/5">
           <AnimatePresence mode="wait">
             {activities.map((activity) => activity.id === activeTab && (
-              <motion.div
+              <m.div
                 key={activity.id}
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
@@ -197,7 +197,7 @@ export default function ActivitiesSection() {
                     </div>
                   </div>
                 </div>
-              </motion.div>
+              </m.div>
             ))}
           </AnimatePresence>
         </div>

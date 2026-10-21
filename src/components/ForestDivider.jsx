@@ -3,7 +3,9 @@
 import prefix from '../utils/prefix';
 
 export default function ForestDivider({ color = 'currentColor', opacity = 1, flip = false }) {
-  const imageUrl = `${prefix}/images/silhouette-foret-pins-petits-grands-arbres-feuilles-persistantes-blanc.png`;
+  // Version WebP légère (480×240) générée par scripts/generate-images.mjs :
+  // l'ancien PNG pesait 660 Ko pour un décor de 120 px de haut.
+  const imageUrl = `${prefix}/images/opt/silhouette-foret-pins-petits-grands-arbres-feuilles-persistantes-blanc.webp`;
 
   return (
     <div

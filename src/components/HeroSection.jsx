@@ -1,7 +1,7 @@
 'use client';
 
-import { useState, useEffect, useMemo } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { useState, useEffect } from 'react';
+import { m, AnimatePresence } from 'framer-motion';
 import Image from 'next/image';
 import ForestDivider from './ForestDivider';
 import prefix from '../utils/prefix';
@@ -33,21 +33,7 @@ const kenBurnsVariants = [
 
 export default function HeroSection() {
   const [current, setCurrent] = useState(0);
-  const [typedText, setTypedText] = useState('');
   const fullText = 'Bienvenue à la Ferme Agropastorale Petit Kouassi (FAPPK) de Niablé';
-
-  useEffect(() => {
-    let i = 0;
-    const interval = setInterval(() => {
-      if (i <= fullText.length) {
-        setTypedText(fullText.slice(0, i));
-        i++;
-      } else {
-        clearInterval(interval);
-      }
-    }, 50);
-    return () => clearInterval(interval);
-  }, []);
 
   useEffect(() => {
     const interval = setInterval(() => {
@@ -62,7 +48,7 @@ export default function HeroSection() {
     <section id="accueil" className="relative h-screen min-h-[600px] overflow-hidden bg-dark-green">
       {/* Carousel images with Ken Burns */}
       <AnimatePresence initial={false}>
-        <motion.div
+        <m.div
           key={current}
           initial={{ opacity: 0, scale: currentVariant.scale[0], x: 0, y: 0 }}
           animate={{
@@ -85,32 +71,21 @@ export default function HeroSection() {
             alt={heroSlides[current].alt}
             fill
             className="object-cover"
-            priority
+            priority={current === 0}
+            loading={current === 0 ? 'eager' : 'lazy'}
             sizes="100vw"
           />
-        </motion.div>
+        </m.div>
       </AnimatePresence>
 
       {/* Overlay sombre pour contraste du texte */}
       <div className="absolute inset-0 z-[2] bg-gradient-to-b from-black/30 via-black/15 to-black/40" />
 
-      {/* Éléments décoratifs */}
+      {/* Éléments décoratifs (animations CSS : pas de JS par frame) */}
       <div className="absolute inset-0 z-[3] pointer-events-none">
-        <motion.div
-          className="absolute top-20 left-10 w-3 h-3 bg-accent rounded-full opacity-50"
-          animate={{ y: [0, 30, 0], scale: [1, 1.3, 1] }}
-          transition={{ duration: 4, repeat: Infinity }}
-        />
-        <motion.div
-          className="absolute top-40 right-20 w-2 h-2 bg-white rounded-full opacity-40"
-          animate={{ y: [0, -20, 0], x: [0, 10, 0] }}
-          transition={{ duration: 5, repeat: Infinity }}
-        />
-        <motion.div
-          className="absolute bottom-40 left-1/4 w-4 h-4 bg-accent rounded-full opacity-30"
-          animate={{ y: [0, -30, 0] }}
-          transition={{ duration: 6, repeat: Infinity }}
-        />
+        <div className="hero-float-a absolute top-20 left-10 w-3 h-3 bg-accent rounded-full opacity-50" />
+        <div className="hero-float-b absolute top-40 right-20 w-2 h-2 bg-white rounded-full opacity-40" />
+        <div className="hero-float-c absolute bottom-40 left-1/4 w-4 h-4 bg-accent rounded-full opacity-30" />
       </div>
 
       {/* Contenu */}
@@ -119,34 +94,24 @@ export default function HeroSection() {
           <div className="flex flex-col lg:flex-row items-center lg:items-start gap-8 lg:gap-12">
             {/* Texte Hero */}
             <div className="flex-1 flex flex-col items-center md:items-start text-center md:text-left">
-            {/* Titre avec effet machine à écrire */}
-            <motion.h1
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              transition={{ delay: 0.5 }}
-              className="font-heading text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold text-white leading-tight mb-6 max-w-4xl"
+            {/* Titre — rendu statique (aucune animation d'opacité) pour un LCP immédiat */}
+            <h1
+              className="relative font-heading text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold text-white leading-tight mb-6 max-w-4xl"
               style={{ textShadow: '0 2px 8px rgba(0,0,0,0.6), 0 4px 20px rgba(0,0,0,0.4)' }}
             >
-              {typedText}
-              <span className="animate-pulse text-accent">|</span>
-            </motion.h1>
+              {fullText}
+            </h1>
 
             {/* Sous-titre */}
-            <motion.p
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 2 }}
+            <p
               className="text-base sm:text-lg md:text-xl text-white leading-relaxed mb-10 max-w-2xl"
               style={{ textShadow: '0 1px 6px rgba(0,0,0,0.5)' }}
             >
               Découvrez notre ferme agropastorale dédiée à l&apos;élevage et à la vente de lapins, poulets, poissons et porcs. Nous nous engageons à fournir des produits de qualité supérieure.
-            </motion.p>
+            </p>
 
             {/* Boutons CTA */}
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 2.5 }}
+            <div
               className="flex flex-wrap gap-4 justify-center md:justify-start"
             >
               <a
@@ -164,7 +129,7 @@ export default function HeroSection() {
               >
                 <span>Nos Activités</span>
               </a>
-            </motion.div>
+            </div>
           </div>
         </div>
       </div>
@@ -172,20 +137,12 @@ export default function HeroSection() {
       </div>
 
       {/* Indicateur de défilement */}
-      <motion.div
-        className="absolute bottom-20 right-8 z-10 hidden md:flex flex-col items-center gap-2"
-        animate={{ y: [0, 8, 0] }}
-        transition={{ duration: 2, repeat: Infinity }}
-      >
+      <div className="hero-scroll absolute bottom-20 right-8 z-10 hidden md:flex flex-col items-center gap-2">
         <span className="text-white/60 text-xs tracking-widest uppercase rotate-90 origin-center mb-10" style={{ textShadow: '0 1px 4px rgba(0,0,0,0.5)' }}>Défiler</span>
         <div className="w-6 h-10 border-2 border-white/40 rounded-full flex items-start justify-center p-1">
-          <motion.div
-            className="w-1.5 h-3 bg-accent rounded-full"
-            animate={{ y: [0, 16, 0] }}
-            transition={{ duration: 1.5, repeat: Infinity }}
-          />
+          <div className="hero-scroll-dot w-1.5 h-3 bg-accent rounded-full" />
         </div>
-      </motion.div>
+      </div>
 
       {/* Barre de progression + Indicateurs au-dessus du ForestDivider */}
       <div className="absolute bottom-[120px] left-0 right-0 z-10 flex justify-center">

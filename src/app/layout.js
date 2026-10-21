@@ -1,6 +1,6 @@
 import './globals.css';
-import Script from 'next/script';
 import { PHONE, EMAIL, SITE_URL } from '../config/constants';
+import Analytics from '../components/Analytics';
 
 const siteUrl = SITE_URL;
 
@@ -147,8 +147,15 @@ export default function RootLayout({ children }) {
     <html lang="fr" dir="ltr" suppressHydrationWarning>
       <head>
         <meta name="viewport" content="width=device-width, initial-scale=1" />
-        <link rel="icon" href="/images/logo_FAPPK.jpeg" type="image/jpeg" />
-        <link rel="apple-touch-icon" href="/images/logo_FAPPK.jpeg" sizes="180x180" />
+        <link
+          rel="preload"
+          href="/fonts/PlayfairDisplay-latin.woff2"
+          as="font"
+          type="font/woff2"
+          crossOrigin="anonymous"
+        />
+        <link rel="icon" href="/images/opt/logo_FAPPK-32.png" type="image/png" sizes="32x32" />
+        <link rel="apple-touch-icon" href="/images/opt/logo_FAPPK-180.png" sizes="180x180" />
         <meta name="theme-color" content="#228B22" />
         <script
           type="application/ld+json"
@@ -159,21 +166,10 @@ export default function RootLayout({ children }) {
         {children}
         <noscript>
           <div style={{ padding: '2rem', textAlign: 'center' }}>
-            Ce site nécessite JavaScript pour fonctionner correctement.
+            Le contenu reste accessible sans JavaScript ; certaines animations sont simplement désactivées.
           </div>
         </noscript>
-        <Script
-          src="https://www.googletagmanager.com/gtag/js?id=G-JZ0XNGJ0N0"
-          strategy="afterInteractive"
-        />
-        <Script id="google-analytics" strategy="afterInteractive">
-          {`
-            window.dataLayer = window.dataLayer || [];
-            function gtag(){dataLayer.push(arguments);}
-            gtag('js', new Date());
-            gtag('config', 'G-JZ0XNGJ0N0');
-          `}
-        </Script>
+        <Analytics />
       </body>
     </html>
   );

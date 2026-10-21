@@ -1,6 +1,6 @@
 'use client';
 
-import { motion, useInView } from 'framer-motion';
+import { m, useInView } from 'framer-motion';
 import { useRef, useState } from 'react';
 import ForestDivider from './ForestDivider';
 import { PHONE, PHONE_INTL, EMAIL, WHATSAPP_MESSAGE, PHONE_DISPLAY } from '../config/constants';
@@ -52,7 +52,7 @@ export default function ContactSection() {
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         {/* Section Header */}
-        <motion.div
+        <m.div
           initial={{ opacity: 0, y: 30 }}
           animate={isInView ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 0.7 }}
@@ -68,11 +68,11 @@ export default function ContactSection() {
           <p className="max-w-2xl mx-auto text-gray-600">
             Si vous avez des questions ou souhaitez en savoir plus sur nos services d&apos;élevage et de vente, n&apos;hésitez pas à nous contacter. Que vous soyez intéressé par nos lapins, poulets, poissons ou porcs, notre équipe est prête à vous fournir les informations nécessaires et à répondre à vos besoins.
           </p>
-        </motion.div>
+        </m.div>
 
         <div className="grid lg:grid-cols-5 gap-8 lg:gap-12">
           {/* Contact Form */}
-          <motion.div
+          <m.div
             initial={{ opacity: 0, x: -40 }}
             animate={isInView ? { opacity: 1, x: 0 } : {}}
             transition={{ duration: 0.7, delay: 0.2 }}
@@ -175,7 +175,7 @@ export default function ContactSection() {
                 </button>
 
                 {status === "success" && (
-                  <motion.div
+                  <m.div
                     initial={{ opacity: 0, y: 10 }}
                     animate={{ opacity: 1, y: 0 }}
                     className="p-4 bg-green-50 border border-green-200 text-green-700 rounded-xl flex items-center gap-3"
@@ -184,11 +184,11 @@ export default function ContactSection() {
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
                     </svg>
                     <p className="text-sm">Votre message a été envoyé avec succès ! Nous vous répondrons bientôt.</p>
-                  </motion.div>
+                  </m.div>
                 )}
 
                 {status === "error" && (
-                  <motion.div
+                  <m.div
                     initial={{ opacity: 0, y: 10 }}
                     animate={{ opacity: 1, y: 0 }}
                     className="p-4 bg-red-50 border border-red-200 text-red-700 rounded-xl flex items-center gap-3"
@@ -197,14 +197,14 @@ export default function ContactSection() {
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
                     </svg>
                     <p className="text-sm">{resultMessage}</p>
-                  </motion.div>
+                  </m.div>
                 )}
               </form>
             </div>
-          </motion.div>
+          </m.div>
 
           {/* Contact Info & Map */}
-          <motion.div
+          <m.div
             initial={{ opacity: 0, x: 40 }}
             animate={isInView ? { opacity: 1, x: 0 } : {}}
             transition={{ duration: 0.7, delay: 0.4 }}
@@ -266,7 +266,7 @@ export default function ContactSection() {
                   href: 'https://www.facebook.com/fapkadioandon?locale=fr_FR',
                 },
               ].map((contact, i) => (
-                <motion.div
+                <m.div
                   key={i}
                   initial={{ opacity: 0, y: 20 }}
                   animate={isInView ? { opacity: 1, y: 0 } : {}}
@@ -289,12 +289,12 @@ export default function ContactSection() {
                       {contact.sub && <p className="text-xs text-gray-400 mt-0.5">{contact.sub}</p>}
                     </div>
                   </div>
-                </motion.div>
+                </m.div>
               ))}
             </div>
 
             {/* Google Maps */}
-            <motion.div
+            <m.div
               initial={{ opacity: 0, y: 20 }}
               animate={isInView ? { opacity: 1, y: 0 } : {}}
               transition={{ delay: 0.9 }}
@@ -311,7 +311,7 @@ export default function ContactSection() {
                 title="Localisation FAPPK Niablé"
                 className="rounded-2xl"
               />
-            </motion.div>
+            </m.div>
 
             {/* Quick WhatsApp CTA */}
             <a
@@ -325,7 +325,7 @@ export default function ContactSection() {
               </svg>
               <span>Discuter sur WhatsApp</span>
             </a>
-          </motion.div>
+          </m.div>
         </div>
       </div>
       <ForestDivider color="#228B22" />

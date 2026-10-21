@@ -1,6 +1,6 @@
 'use client';
 
-import { motion, useInView, AnimatePresence } from 'framer-motion';
+import { m, useInView, AnimatePresence } from 'framer-motion';
 import { useRef, useState, useEffect } from 'react';
 import Image from 'next/image';
 import ForestDivider from './ForestDivider';
@@ -74,7 +74,7 @@ function CrossfadeImage({ src, alt, isActive }) {
   return (
     <AnimatePresence mode="wait">
       {isActive && (
-        <motion.div
+        <m.div
           key={src}
           initial={{ opacity: 0, scale: 1.05 }}
           animate={{ opacity: 1, scale: 1 }}
@@ -89,7 +89,7 @@ function CrossfadeImage({ src, alt, isActive }) {
             className="object-cover"
             sizes="(max-width: 768px) 100vw, 50vw"
           />
-        </motion.div>
+        </m.div>
       )}
     </AnimatePresence>
   );
@@ -99,7 +99,7 @@ function Thumbnail({ src, alt, isActive, position, onClick }) {
   const posStyle = thumbnailPositions[position];
 
   return (
-    <motion.button
+    <m.button
       onClick={onClick}
       initial={false}
       animate={{
@@ -120,7 +120,7 @@ function Thumbnail({ src, alt, isActive, position, onClick }) {
         className="object-cover"
         sizes="64px"
       />
-    </motion.button>
+    </m.button>
   );
 }
 
@@ -147,7 +147,7 @@ export default function AboutSection() {
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         {/* Section Header */}
-        <motion.div
+        <m.div
           initial={{ opacity: 0, y: 30 }}
           animate={isInView ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 0.7 }}
@@ -160,11 +160,11 @@ export default function AboutSection() {
             Notre <span className="gradient-text">Engagement</span>
           </h2>
           <div className="section-divider mb-8" />
-        </motion.div>
+        </m.div>
 
         <div className="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
           {/* Crossfade Image Carousel */}
-          <motion.div
+          <m.div
             initial={{ opacity: 0, x: -50 }}
             animate={isInView ? { opacity: 1, x: 0 } : {}}
             transition={{ duration: 0.8, delay: 0.2 }}
@@ -202,6 +202,8 @@ export default function AboutSection() {
                 <button
                   key={img.id}
                   onClick={() => setActiveIndex(i)}
+                  aria-label={`Afficher l'image ${i + 1}`}
+                  aria-current={i === activeIndex}
                   className={`w-2 h-2 rounded-full transition-all duration-300 ${
                     i === activeIndex
                       ? 'bg-primary w-6'
@@ -212,18 +214,18 @@ export default function AboutSection() {
             </div>
 
             {/* Floating badge */}
-            <motion.div
+            <m.div
               className="absolute -bottom-4 -right-4 sm:bottom-4 sm:right-4 bg-primary text-white px-6 py-4 rounded-2xl shadow-xl z-40"
               animate={{ y: [0, -5, 0] }}
               transition={{ duration: 3, repeat: Infinity }}
             >
               <div className="text-3xl font-bold font-heading">100%</div>
               <div className="text-sm opacity-90">Naturel</div>
-            </motion.div>
-          </motion.div>
+            </m.div>
+          </m.div>
 
           {/* Text Content */}
-          <motion.div
+          <m.div
             initial={{ opacity: 0, x: 50 }}
             animate={isInView ? { opacity: 1, x: 0 } : {}}
             transition={{ duration: 0.8, delay: 0.4 }}
@@ -238,7 +240,7 @@ export default function AboutSection() {
             {/* Features Grid */}
             <div className="grid grid-cols-2 gap-4">
               {features.map((feature, i) => (
-                <motion.div
+                <m.div
                   key={i}
                   initial={{ opacity: 0, y: 20 }}
                   animate={isInView ? { opacity: 1, y: 0 } : {}}
@@ -250,10 +252,10 @@ export default function AboutSection() {
                   </div>
                   <h4 className="font-semibold text-sm text-dark mb-1">{feature.title}</h4>
                   <p className="text-xs text-gray-500">{feature.desc}</p>
-                </motion.div>
+                </m.div>
               ))}
             </div>
-          </motion.div>
+          </m.div>
         </div>
       </div>
       <ForestDivider color="#8B4513" />

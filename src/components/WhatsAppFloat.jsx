@@ -1,6 +1,6 @@
 'use client';
 
-import { motion, AnimatePresence } from 'framer-motion';
+import { m, AnimatePresence } from 'framer-motion';
 import { useState, useEffect } from 'react';
 import { PHONE, WHATSAPP_MESSAGE } from '../config/constants';
 
@@ -27,7 +27,7 @@ export default function WhatsAppFloat() {
   if (!visible) return null;
 
   return (
-    <motion.div
+    <m.div
       initial={{ scale: 0, opacity: 0 }}
       animate={{ scale: 1, opacity: 1 }}
       transition={{ type: 'spring', stiffness: 260, damping: 20 }}
@@ -36,7 +36,7 @@ export default function WhatsAppFloat() {
       {/* Info-bulle */}
       <AnimatePresence>
         {showTooltip && (
-          <motion.div
+          <m.div
             initial={{ opacity: 0, x: 20, scale: 0.8 }}
             animate={{ opacity: 1, x: 0, scale: 1 }}
             exit={{ opacity: 0, x: 20, scale: 0.8 }}
@@ -45,7 +45,7 @@ export default function WhatsAppFloat() {
             <p className="text-sm text-gray-700 font-medium">Besoin d&apos;aide ? 💬</p>
             <p className="text-xs text-gray-400 mt-0.5">Contactez-nous sur WhatsApp</p>
             <div className="absolute right-0 top-1/2 -translate-y-1/2 translate-x-1 w-2 h-2 bg-white border-r border-b border-gray-100 rotate-[-45deg]" />
-          </motion.div>
+          </m.div>
         )}
       </AnimatePresence>
 
@@ -64,6 +64,6 @@ export default function WhatsAppFloat() {
           <path d="M12 0C5.373 0 0 5.373 0 12c0 2.625.846 5.059 2.284 7.034L.789 23.492a.5.5 0 00.611.611l4.458-1.495A11.96 11.96 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22a9.94 9.94 0 01-5.39-1.584l-.376-.229-3.906 1.024 1.042-3.806-.25-.397A9.935 9.935 0 012 12C2 6.486 6.486 2 12 2s10 4.486 10 10-4.486 10-10 10z" />
         </svg>
       </a>
-    </motion.div>
+    </m.div>
   );
 }

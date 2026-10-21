@@ -5,6 +5,9 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
+    "images": "node scripts/generate-images.mjs",
+    "predev": "node scripts/generate-images.mjs",
+    "prebuild": "node scripts/generate-images.mjs",
     "build": "next build",
     "start": "next start",
     "lint": "next lint"
@@ -19,6 +22,7 @@
   "devDependencies": {
     "@tailwindcss/postcss": "^4.0.0",
     "tailwindcss": "^4.0.0",
+    "sharp": "^0.34.5",
     "eslint": "^9.0.0",
     "eslint-config-next": "^15.2.0"
   }

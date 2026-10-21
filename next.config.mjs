@@ -8,7 +8,13 @@ const nextConfig = {
   trailingSlash: true,
   poweredByHeader: false,
   images: {
-    unoptimized: true,
+    // Export statique : les variantes WebP sont pré-générées par
+    // scripts/generate-images.mjs puis servies via ce loader.
+    loader: 'custom',
+    loaderFile: './src/utils/imageLoader.js',
+    deviceSizes: [400, 640, 828, 1080, 1280, 1920],
+    imageSizes: [64, 96, 128, 256, 384],
+    minimumCacheTTL: 2592000,
   },
   eslint: {
     ignoreDuringBuilds: false,

@@ -1,6 +1,6 @@
 'use client';
 
-import { motion, useInView } from 'framer-motion';
+import { m, useInView } from 'framer-motion';
 import { useRef, useState, useEffect } from 'react';
 import Image from 'next/image';
 import ForestDivider from './ForestDivider';
@@ -58,7 +58,7 @@ export default function TestimonialsSection() {
 
       <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         {/* Section Header */}
-        <motion.div
+        <m.div
           initial={{ opacity: 0, y: 30 }}
           animate={isInView ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 0.7 }}
@@ -71,13 +71,13 @@ export default function TestimonialsSection() {
             Ils nous ont fait <span className="text-accent">confiance</span>
           </h2>
           <div className="w-20 h-1 bg-accent/60 mx-auto rounded-full" />
-        </motion.div>
+        </m.div>
 
         {/* Testimonial Slider */}
         <div className="relative max-w-4xl mx-auto">
           <div className="relative overflow-hidden min-h-[400px] md:min-h-[350px]">
             {testimonials.map((t, i) => (
-              <motion.div
+              <m.div
                 key={i}
                 initial={{ opacity: 0, x: 100 }}
                 animate={{
@@ -113,12 +113,12 @@ export default function TestimonialsSection() {
                       />
                     </div>
                     <div>
-                      <h4 className="text-white font-bold text-xl">{t.name}</h4>
+                      <h3 className="text-white font-bold text-xl">{t.name}</h3>
                       <p className="text-accent font-medium text-sm tracking-wide uppercase">{t.role}</p>
                     </div>
                   </div>
                 </div>
-              </motion.div>
+              </m.div>
             ))}
           </div>
 

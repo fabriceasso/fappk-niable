@@ -1,6 +1,6 @@
 'use client';
 
-import { motion, useInView, AnimatePresence } from 'framer-motion';
+import { m, useInView, AnimatePresence } from 'framer-motion';
 import { useRef, useState, useMemo } from 'react';
 import Image from 'next/image';
 import ForestDivider from './ForestDivider';
@@ -67,7 +67,7 @@ export default function GallerySection() {
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         {/* Section Header */}
-        <motion.div
+        <m.div
           initial={{ opacity: 0, y: 30 }}
           animate={isInView ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 0.7 }}
@@ -83,10 +83,10 @@ export default function GallerySection() {
             Plongez au cœur de notre quotidien et découvrez la passion qui anime chaque membre de la Ferme Agropastorale Petit Kouassi.
           </p>
           <div className="section-divider mx-auto mt-8" />
-        </motion.div>
+        </m.div>
 
         {/* Category Filters */}
-        <motion.div
+        <m.div
           initial={{ opacity: 0, y: 20 }}
           animate={isInView ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 0.5, delay: 0.2 }}
@@ -104,15 +104,14 @@ export default function GallerySection() {
               {cat.label}
             </button>
           ))}
-        </motion.div>
+        </m.div>
 
         {/* Gallery Grid */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-          <AnimatePresence mode="popLayout">
+          <AnimatePresence>
             {filteredImages.map((item, index) => (
-              <motion.div
+              <m.div
                 key={item.src}
-                layout
                 initial={{ opacity: 0, scale: 0.9 }}
                 animate={{ opacity: 1, scale: 1 }}
                 exit={{ opacity: 0, scale: 0.9 }}
@@ -130,7 +129,7 @@ export default function GallerySection() {
 
                 {/* Overlay on hover */}
                 <div className="absolute inset-0 bg-gradient-to-t from-dark/90 via-dark/40 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 flex flex-col justify-end p-6 pointer-events-none">
-                  <h4 className="text-white font-bold text-xl mb-2">{item.title}</h4>
+                  <h3 className="text-white font-bold text-xl mb-2">{item.title}</h3>
                   <p className="text-gray-200 text-sm leading-relaxed">{item.comment}</p>
                 </div>
 
@@ -147,7 +146,7 @@ export default function GallerySection() {
                     <p className="text-dark font-bold text-sm truncate">{item.title}</p>
                   </div>
                 </div>
-              </motion.div>
+              </m.div>
             ))}
           </AnimatePresence>
         </div>
@@ -155,7 +154,7 @@ export default function GallerySection() {
         {/* Lightbox Modal */}
         <AnimatePresence>
           {selectedIndex !== null && (
-            <motion.div
+            <m.div
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
@@ -213,12 +212,12 @@ export default function GallerySection() {
                   <p className="text-gray-300 max-w-2xl mx-auto px-12">{filteredImages[selectedIndex].comment}</p>
                 </div>
               </div>
-            </motion.div>
+            </m.div>
           )}
         </AnimatePresence>
 
         {/* Call to action */}
-        <motion.div
+        <m.div
           initial={{ opacity: 0, y: 20 }}
           animate={isInView ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 0.7, delay: 0.8 }}
@@ -233,7 +232,7 @@ export default function GallerySection() {
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 8l4 4m0 0l-4 4m4-4H3" />
             </svg>
           </a>
-        </motion.div>
+        </m.div>
       </div>
       <ForestDivider color="#8B4513" />
     </section>
