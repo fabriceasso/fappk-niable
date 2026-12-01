@@ -27,6 +27,7 @@ const galleryImages = [
   { src: `${prefix}/images/porcs_6.webp`, title: "Porcherie Moderne", comment: "Des porcs élevés dans des enclos modernes et bien entretenus.", category: 'animaux' },
   { src: `${prefix}/images/poulets_4.webp`, title: "Nos Poulets Fermiers", comment: "Élevés en plein air avec une alimentation 100% naturelle pour une saveur authentique.", category: 'volailles' },
   { src: `${prefix}/images/poulets_5.webp`, title: "Poulailler FAPPK", comment: "Des volailles saines, avec un suivi vétérinaire rigoureux.", category: 'volailles' },
+  { src: `${prefix}/images/vid_poulallier_01_poster.webp`, video: `${prefix}/images/vid_poulallier_01.mp4`, title: "Une Journée au Poulailler", comment: "Plongez au cœur de notre poulailler et découvrez le quotidien de nos volailles.", category: 'volailles' },
   { src: `${prefix}/images/site_2.webp`, title: "Infrastructures Modernes", comment: "Nous investissons continuellement dans des équipements modernes pour améliorer notre productivité.", category: 'infrastructure' },
   { src: `${prefix}/images/site_3.webp`, title: "Nos Espaces Verts", comment: "Un domaine agropastoral intégré et respectueux de l'écosystème.", category: 'infrastructure' },
   { src: `${prefix}/images/site_FAPPK_1.webp`, title: "Vue d'ensemble de la ferme", comment: "Notre site principal à Niablé, un cadre verdoyant et propice à l'élevage durable.", category: 'infrastructure' },
@@ -127,6 +128,23 @@ export default function GallerySection() {
                   className="object-cover transition-transform duration-700 group-hover:scale-110"
                 />
 
+                {/* Play badge for videos */}
+                {item.video && (
+                  <>
+                    <div className="absolute inset-0 bg-dark/20" />
+                    <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
+                      <span className="w-16 h-16 rounded-full bg-white/90 backdrop-blur-sm flex items-center justify-center shadow-xl transition-transform duration-500 group-hover:scale-110">
+                        <svg className="w-7 h-7 text-primary ml-1" viewBox="0 0 24 24" fill="currentColor">
+                          <path d="M8 5v14l11-7z" />
+                        </svg>
+                      </span>
+                    </div>
+                    <span className="absolute top-4 right-4 bg-dark/80 text-white px-3 py-1.5 rounded-full text-xs font-bold shadow-sm">
+                      Vidéo
+                    </span>
+                  </>
+                )}
+
                 {/* Overlay on hover */}
                 <div className="absolute inset-0 bg-gradient-to-t from-dark/90 via-dark/40 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 flex flex-col justify-end p-6 pointer-events-none">
                   <h3 className="text-white font-bold text-xl mb-2">{item.title}</h3>
@@ -198,14 +216,26 @@ export default function GallerySection() {
                   </svg>
                 </button>
 
-                <div className="relative w-full h-[70vh]">
-                  <Image
-                    src={filteredImages[selectedIndex].src}
-                    alt={`${filteredImages[selectedIndex].title} — ${filteredImages[selectedIndex].comment}`}
-                    fill
-                    sizes="100vw"
-                    className="object-contain"
-                  />
+                <div className="relative w-full h-[70vh] flex items-center justify-center">
+                  {filteredImages[selectedIndex].video ? (
+                    <video
+                      key={filteredImages[selectedIndex].video}
+                      src={filteredImages[selectedIndex].video}
+                      poster={filteredImages[selectedIndex].src}
+                      controls
+                      autoPlay
+                      playsInline
+                      className="max-h-full max-w-full rounded-2xl shadow-2xl bg-black"
+                    />
+                  ) : (
+                    <Image
+                      src={filteredImages[selectedIndex].src}
+                      alt={`${filteredImages[selectedIndex].title} — ${filteredImages[selectedIndex].comment}`}
+                      fill
+                      sizes="100vw"
+                      className="object-contain"
+                    />
+                  )}
                 </div>
                 <div className="mt-6 text-center">
                   <h3 className="text-white text-2xl font-bold mb-2">{filteredImages[selectedIndex].title}</h3>
