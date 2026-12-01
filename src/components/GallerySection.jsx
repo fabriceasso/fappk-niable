@@ -17,6 +17,7 @@ const galleryCategories = [
 const galleryImages = [
   { src: `${prefix}/images/escargots_1.webp`, title: "Héliciculture", comment: "La délicatesse de nos escargots, un produit d'exception très prisé.", category: 'animaux' },
   { src: `${prefix}/images/lapins_3.webp`, title: "Cuniculture de Qualité", comment: "Des lapins élevés dans des conditions optimales d'hygiène et de bien-être.", category: 'animaux' },
+  { src: `${prefix}/images/lapins_1.webp`, title: "Nos Enclos à Lapins", comment: "Des lapins de chair nourris avec des aliments naturels, dans des enclos propres et bien entretenus.", category: 'animaux' },
   { src: `${prefix}/images/oeufs.webp`, title: "Production d'Œufs", comment: "Des œufs frais du jour, récoltés avec soin pour nos clients.", category: 'volailles' },
   { src: `${prefix}/images/poissons_3.webp`, title: "Pisciculture Dynamique", comment: "Nos bassins de Tilapia et de Clarias, nourris avec soin pour une croissance saine.", category: 'pisciculture' },
   { src: `${prefix}/images/poissons_5.webp`, title: "Poissons Frais", comment: "Une production piscicole maîtrisée pour des poissons de haute qualité.", category: 'pisciculture' },
@@ -28,7 +29,6 @@ const galleryImages = [
   { src: `${prefix}/images/poulets_4.webp`, title: "Nos Poulets Fermiers", comment: "Élevés en plein air avec une alimentation 100% naturelle pour une saveur authentique.", category: 'volailles' },
   { src: `${prefix}/images/poulets_5.webp`, title: "Poulailler FAPPK", comment: "Des volailles saines, avec un suivi vétérinaire rigoureux.", category: 'volailles' },
   { src: `${prefix}/images/vid_poulallier_01_poster.webp`, video: `${prefix}/images/vid_poulallier_01.mp4`, title: "Une Journée au Poulailler", comment: "Plongez au cœur de notre poulailler et découvrez le quotidien de nos volailles.", category: 'volailles' },
-  { src: `${prefix}/images/site_2.webp`, title: "Infrastructures Modernes", comment: "Nous investissons continuellement dans des équipements modernes pour améliorer notre productivité.", category: 'infrastructure' },
   { src: `${prefix}/images/site_3.webp`, title: "Nos Espaces Verts", comment: "Un domaine agropastoral intégré et respectueux de l'écosystème.", category: 'infrastructure' },
   { src: `${prefix}/images/site_FAPPK_1.webp`, title: "Vue d'ensemble de la ferme", comment: "Notre site principal à Niablé, un cadre verdoyant et propice à l'élevage durable.", category: 'infrastructure' },
   { src: `${prefix}/images/site_FAPPK_2.webp`, title: "Installations Agropastorales", comment: "Des installations adaptées et un environnement serein pour le bien-être animal.", category: 'infrastructure' },
